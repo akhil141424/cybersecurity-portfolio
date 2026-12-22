@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When is a download ready to scan? · Pavan Sai Akhil</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#201e26;font:18px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 24px 80px}a,small{color:#5848b0}small{display:block;margin-top:56px;font-family:monospace}h1{font-size:clamp(40px,7vw,70px);line-height:1.02;letter-spacing:-.055em}h2{line-height:1.2;margin-top:36px}p{color:#4e4856}</style></head>
+<body><main><a href="../index.html#writeups">← All writeups</a><article><small>Endpoint security / Engineering notes</small><h1>When is a download ready to scan?</h1>
+<p>A new file in a watched folder is a good reason to consider an antivirus scan. Its arrival alone tells the monitor very little about whether the download has finished.</p>
+<h2>One path, several events</h2><p>AV Folder Monitor uses Watchdog to observe up to three folders. Its debounce queue groups repeated notifications for the same path. This keeps a burst of activity around one file from immediately triggering a separate scan for every event.</p>
+<h2>A second decision before scanning</h2><p>Deduplication answers one question: have we already queued this path? A file-readiness guard handles a different one: is the file still being written? The monitor skips files that are still downloading before handing work to Windows Defender or AVG.</p>
+<h2>Inspecting the result</h2><p>The Tkinter dashboard displays scan history stored in SQLite, including duration, threat count, and scanner output. That record lets someone reviewing a scan see what the antivirus engine actually reported.</p><a href="https://github.com/akhil141424/akhil141424-av-folder-monitor">Explore AV Folder Monitor on GitHub ↗</a><p><a href="../index.html#folder-monitor">Try the sample scan workflow →</a></p></article></main></body></html>
+
+
